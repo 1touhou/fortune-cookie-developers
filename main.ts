@@ -35,6 +35,9 @@ function guard(text: string): void {
   if (text.trim().length === 0) {
     throw new Error("entry must not be only whitespace");
   }
+  if (text.includes("\n") || text.includes("\r")) {
+    throw new Error("entry must be a single line: embedded newline or carriage return");
+  }
   // eslint-disable-next-line no-control-regex
   if (/[\u0000-\u001f\u007f]/.test(text)) {
     throw new Error("entry must not contain control characters");
